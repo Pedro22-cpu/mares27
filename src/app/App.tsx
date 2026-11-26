@@ -32,6 +32,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import { SiTiktok } from "react-icons/si";
 import { site } from "../site.config";
 import { Dossier } from "./Dossier";
+import { NT } from "./NoTranslate";
 
 import { AutomaticTranslation } from "./components/AutomaticTranslation";
 
@@ -53,7 +54,7 @@ function Rich({ text }: { text: string }) {
   return (
     <>
       {text.split("**").map((part, i) =>
-        i % 2 ? <strong key={i}>{part}</strong> : part
+        i % 2 ? <strong key={i}>{part}</strong> : <NT key={i} text={part} />
       )}
     </>
   );
@@ -294,7 +295,7 @@ ${linkDoImovel}`;
             
             <br />
             <br />
-            <h1 className="font-display text-3xl md:text-5xl lg:text-4xl font-normal leading-none mb-6 max-w-3xl mx-auto text-center text-primary">
+            <h1 translate="no" className="notranslate font-display text-3xl md:text-5xl lg:text-4xl font-normal leading-none mb-6 max-w-3xl mx-auto text-center text-primary">
             {site.property.heroSubtitle}
           </h1>
           
@@ -303,7 +304,7 @@ ${linkDoImovel}`;
               { icon: Bed, val: site.property.specs.rooms, label: "Quartos" },
               { icon: Bath, val: site.property.specs.bathrooms, label: "WC" },
               { icon: Maximize2, val: site.property.specs.area, label: "Área total" },
-              { icon: Car, val: site.property.specs.parking, label: "Vaga" },
+              { icon: Car, val: site.property.specs.parking, label: "Garagem" },
             ].map(({ icon: Icon, val, label }) => (
               <div key={label} className="flex items-center gap-3">
                 <Icon size={16} className="text-primary" />
@@ -429,6 +430,16 @@ ${linkDoImovel}`;
           alt="Planta do apartamento"
           className="w-full object-contain scale-110"
         />
+        <div className="mt-10 flex justify-center">
+          <a
+            href={site.housing.project3dUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 whitespace-nowrap text-xs tracking-widest uppercase px-7 py-3.5 border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+          >
+            {site.housing.project3dLabel}
+          </a>
+        </div>
       </div>
 
       {/* DIREITA - Fotografia */}
@@ -446,7 +457,7 @@ ${linkDoImovel}`;
 
           <div className="text-right">
             <h3 className="font-display text-4xl font-normal mb-2">
-              {site.property.addressStreet} <em>{site.property.addressHighlight}</em>
+              <NT text={site.property.addressStreet} /> <em><NT text={site.property.addressHighlight} /></em>
             </h3>
 
             <p className="text-5xl font-display text-primary">
@@ -792,21 +803,21 @@ ${linkDoImovel}`;
                 09 — Localização
               </p>
               <h2 className="font-display text-4xl font-normal mb-8">
-                {site.location.title[0]}
+                <NT text={site.location.title[0]} />
                 <br />
-                <em>{site.location.title[1]}</em>
+                <em><NT text={site.location.title[1]} /></em>
               </h2>
               <div className="flex items-start gap-3 mb-6">
                 <MapPin size={16} className="text-primary mt-1 flex-shrink-0" />
                 <p className="text-muted-foreground font-light leading-relaxed">
-                  {site.location.addressLines[0]}<br />
-                  {site.location.addressLines[1]}
+                  <NT text={site.location.addressLines[0]} /><br />
+                  <NT text={site.location.addressLines[1]} />
                 </p>
               </div>
               <div className="mt-10 space-y-4">
                 {site.location.places.map(({ label, dist }) => (
                   <div key={label} className="flex items-center justify-between py-3 border-b border-border">
-                    <span className="text-sm text-muted-foreground">{label}</span>
+                    <span className="text-sm text-muted-foreground"><NT text={label} /></span>
                     <span className="font-mono text-primary text-xs tracking-widest">
                       {dist}
                     </span>
@@ -832,7 +843,7 @@ ${linkDoImovel}`;
                       >
                   <MapPin size={32} className="text-primary mx-auto mb-3" />
                   <p className="font-mono text-xs tracking-widest uppercase text-muted-foreground">
-                    {site.location.mapLabel}
+                    <NT text={site.location.mapLabel} />
                   </p>
                   </a>
                 </div>

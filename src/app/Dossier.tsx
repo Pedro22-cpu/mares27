@@ -1,4 +1,5 @@
 import { site } from "../site.config";
+import { NT } from "./NoTranslate";
 
 function Rich({ text }: { text: string }) {
   return (
@@ -9,7 +10,7 @@ function Rich({ text }: { text: string }) {
             {part}
           </strong>
         ) : (
-          part
+          <NT key={i} text={part} />
         ),
       )}
     </>
