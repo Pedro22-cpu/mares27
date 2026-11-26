@@ -315,17 +315,17 @@ ${linkDoImovel}`;
             ))}
           </div>
           <div className="mt-10">
-  <div className="flex items-center gap-4">
+  <div className="flex items-center justify-center gap-3 md:gap-4">
   <a
     href="#investimento2"
-    className="mx-auto flex items-center gap-2 text-xs tracking-widest uppercase px-7 py-3.5 border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+    className="mx-auto flex items-center justify-center gap-2 whitespace-nowrap text-xs tracking-widest uppercase px-4 md:px-7 py-3.5 border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
   >
     Investimento
   </a>
 
   <a
     href="#habitacao"
-    className="mx-auto flex items-center gap-2 whitespace-nowrap text-xs tracking-widest uppercase px-7 py-3.5 border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+    className="mx-auto flex items-center justify-center gap-2 whitespace-nowrap text-xs tracking-widest uppercase px-4 md:px-7 py-3.5 border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
   >
     Habitação Própria
 </a>
@@ -473,7 +473,7 @@ ${linkDoImovel}`;
       04 — Habitação Própria
     </p>
 
-    <div className="flex flex-col md:flex-row md:items-start gap-40 mb-8">
+    <div className="flex flex-col md:flex-row md:items-start gap-10 md:gap-40 mb-8">
   <h2 className="font-display text-4xl md:text-5xl font-normal leading-tight md:whitespace-nowrap md:shrink-0">
     {site.housing.title2}
   </h2>
@@ -493,14 +493,14 @@ ${linkDoImovel}`;
 
     
 
-<div className="grid md:grid-cols-3 gap-10">
+<div className="grid md:grid-cols-3 gap-10 px-8 md:px-0">
 
   {/* O NEGÓCIO */}
-  <div className="border border-border p-10 bg-secondary">
+  <div className="border border-border p-6 md:p-10 bg-secondary">
     <h3 className="text-3xl font-serif text-center uppercase mb-8">
       {(site.housing.businessTitle ?? ["Moradia T1", "Uma casa para começar"])[0]}
       {(site.housing.businessTitle ?? ["Moradia T1", "Uma casa para começar"])[1] && (
-        <span className="block mt-2 text-lg tracking-wide whitespace-nowrap">
+        <span className="block mt-2 text-lg tracking-wide md:whitespace-nowrap">
           {(site.housing.businessTitle ?? ["Moradia T1", "Uma casa para começar"])[1]}
         </span>
       )}
@@ -514,11 +514,11 @@ ${linkDoImovel}`;
   </div>
 
   {/* A VALORIZAÇÃO */}
-  <div className="border border-border p-10 bg-secondary">
+  <div className="border border-border p-6 md:p-10 bg-secondary">
     <h3 className="text-3xl font-serif text-center uppercase mb-8">
       {(site.housing.valuationTitle ?? ["Moradia T3", ""])[0]}
       {(site.housing.valuationTitle ?? ["Moradia T3", ""])[1] && (
-        <span className="block mt-2 text-lg tracking-wide whitespace-nowrap">
+        <span className="block mt-2 text-lg tracking-wide md:whitespace-nowrap">
           {(site.housing.valuationTitle ?? ["Moradia T3", ""])[1]}
         </span>
       )}
@@ -552,11 +552,11 @@ ${linkDoImovel}`;
   </div>
 
   {/* A QUALIDADE */}
-  <div className="border border-border p-10 bg-secondary">
+  <div className="border border-border p-6 md:p-10 bg-secondary">
     <h3 className="text-3xl font-serif text-center uppercase mb-8">
       {(site.housing.qualityTitle ?? ["A Qualidade", ""])[0]}
       {(site.housing.qualityTitle ?? ["A Qualidade", ""])[1] && (
-        <span className="block mt-2 text-lg tracking-wide whitespace-nowrap">
+        <span className="block mt-2 text-lg tracking-wide md:whitespace-nowrap">
           {(site.housing.qualityTitle ?? ["A Qualidade", ""])[1]}
         </span>
       )}

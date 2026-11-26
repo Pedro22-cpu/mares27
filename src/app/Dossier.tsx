@@ -28,8 +28,8 @@ export function Dossier() {
         {d.stats.map((st, i) => (
           <div
             key={st.value}
-            className={`py-8 px-4 md:px-8 first:pl-0 ${i > 0 ? "md:border-l md:border-border" : ""} ${
-              i % 2 === 1 ? "border-l border-border md:border-l" : ""
+            className={`py-8 pr-4 md:pr-8 ${i % 2 === 0 ? "pl-0" : "pl-4 border-l border-border"} ${
+              i > 0 ? "md:pl-8 md:border-l md:border-border" : "md:pl-0"
             }`}
           >
             <p className="font-display text-primary whitespace-nowrap text-2xl sm:text-3xl lg:text-5xl leading-none mb-3">
