@@ -8,6 +8,7 @@ import {
   Phone,
   Mail,
   ChevronRight,
+  ChevronLeft,
   Wifi,
   Zap,
   Shield,
@@ -30,6 +31,7 @@ import {
 import { FaWhatsapp } from "react-icons/fa";
 import { SiTiktok } from "react-icons/si";
 import { site } from "../site.config";
+import { Dossier } from "./Dossier";
 
 import { AutomaticTranslation } from "./components/AutomaticTranslation";
 
@@ -62,6 +64,11 @@ const images = site.images;
 export default function App() {
   const [isEnglish, setIsEnglish] = useState(false);
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const scrollCarousel = (dir: 1 | -1) => {
+    const el = carouselRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
+  };
   const [formData, setFormData] = useState<ContactFormData>({ nome: "", email: "", telefone: "", mensagem: "" });
   const [sent, setSent] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -310,7 +317,7 @@ ${linkDoImovel}`;
           <div className="mt-10">
   <div className="flex items-center gap-4">
   <a
-    href="#investimento"
+    href="#investimento2"
     className="mx-auto flex items-center gap-2 text-xs tracking-widest uppercase px-7 py-3.5 border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
   >
     Investimento
@@ -374,86 +381,6 @@ ${linkDoImovel}`;
       </section>
 
       
-    {/* Investimento */}
-<section
-  id="investimento"
-  className="py-28 bg-secondary border-y border-border scroll-mt-28"
->
-<div className="max-w-7xl mx-auto px-8 md:px-16">
-  <p className="font-mono text-primary text-xs tracking-[0.3em] uppercase mb-6">
-      02 — A Residência
-    </p>
-
-    <div className="flex flex-col md:flex-row md:items-start gap-40 mb-8">
-  <h2 className="font-display text-4xl md:text-5xl font-normal leading-tight">
-    {site.residence.title[0]}
-    <br />
-    <em className="text-primary md:text-4xl md:ml-12">{site.residence.title[1]}</em>
-  </h2>
-    </div>
-
-  <div className="grid lg:grid-cols-2 gap-24 lg:gap-20 items-start">
-    <div>
-      <div className="mt-22 max-w-5xl mx-auto px-6">
-  <p className="text-lg leading-relaxed text-foreground mb-8 whitespace-pre-line">
-    {site.residence.text}
-  </p>
-
-  <p className="text-lg leading-relaxed text-foreground whitespace-pre-line">
-    {site.residence.tagline}
-    <br />
-    <br /> <em className="text-primary md:text-4xl">
-      {site.residence.slogan.includes("\n") ? (
-        <>
-          <span className="not-italic">{site.residence.slogan.split("\n")[0]}</span>
-          {"\n"}
-          {site.residence.slogan.split("\n").slice(1).join("\n")}
-        </>
-      ) : (
-        site.residence.slogan
-      )}
-    </em>
-  </p>
-</div>
-
-      <div className="mt-10 flex items-center justify-center gap-4">
-
-  <img
-    src={images.qr}
-    alt="QR Code"
-    className="w-24 h-24 object-contain scale-130"
-  />
-
-  <div className="text-left">
-    <h3 className="font-display text-4xl font-normal mb-2">
-      {site.residence.addressStreet} <em>{site.residence.addressHighlight}</em>
-    </h3>
-
-    <p className="text-5xl font-display text-primary">
-      {site.residence.price}
-    </p>
-  </div>
-
-</div>
-    </div>
-    <div className="mt-0 lg:mt-20 flex justify-center">
-  <a
-    href={site.residence.listingUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="block w-3/4"
-  >
-    <img
-      src={images.plan}
-      alt="Planta do apartamento"
-      className="w-full object-contain border border-border cursor-pointer transition-opacity hover:opacity-90 scale-130 lg:translate-y-18"
-    />
-  </a>
-</div>
-  </div>
-  </div>
-</section>
-
       {/* Investimento 2 */}
 <section
   id="investimento2"
@@ -461,58 +388,17 @@ ${linkDoImovel}`;
 >
   <div className="max-w-7xl mx-auto px-8 md:px-16">
     <p className="font-mono text-primary text-xs tracking-[0.3em] uppercase mb-6">
-      03 — Investimento
+      02 — Investimento
     </p>
 
-    <div className="flex flex-col md:flex-row md:items-start gap-40 mb-8">
-  <h2 className="font-display text-4xl md:text-5xl font-normal leading-tight">
-    {site.investment.title2[0]}
-    <br />
-    <em>{site.investment.title2[1]}</em>
-  </h2>
-  <a
-    href={site.property.listingInvestmentUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-  <img
-    src={images.investmentView}
-    alt="Vista da sala de estar com janelas panorâmicas e vista para a natureza"
-    className="w-full max-w-xs mx-auto md:w-52 lg:w-100 object-contain"
-  />
-  </a>
+    <h2 className="font-display text-4xl md:text-5xl font-normal leading-tight mb-8">
+      {site.investment.title2[0]}
+      <br />
+      <em className="text-primary">{site.investment.title2[1]}</em>
+    </h2>
+
+    <Dossier />
   </div>
-  </div>
-
-    
-
-<div className="grid md:grid-cols-2 gap-10">
-
-  <div className="border border-border p-10 bg-secondary">
-    <p className="font-mono text-primary text-xs tracking-[0.3em] uppercase mb-6">
-      O Negócio
-    </p>
-
-    <div className="text-muted-foreground leading-8 space-y-6">
-      {site.investment.business.map((t) => (
-        <p key={t}><Rich text={t} /></p>
-      ))}
-    </div>
-  </div>
-
-  <div className="border border-border p-10 bg-secondary">
-  <p className="font-mono text-primary text-xs tracking-[0.3em] uppercase mb-6">
-    A Valorização
-  </p>
-
-  <div className="text-muted-foreground leading-8 space-y-6">
-    {site.investment.valuation.map((t) => (
-      <p key={t}><Rich text={t} /></p>
-    ))}
-  </div>
-</div>
-
-</div>
 </section>
 
 {/* Habitação Própria */}
@@ -523,14 +409,14 @@ ${linkDoImovel}`;
   <div className="max-w-7xl mx-auto px-8 md:px-16">
 
     <p className="font-mono text-primary text-xs tracking-[0.3em] uppercase mb-6">
-      04 — Habitação Própria
+      03 — Habitação Própria
     </p>
 
     <div className="flex flex-col md:flex-row md:items-start gap-40 mb-8">
       <h2 className="font-display text-4xl md:text-5xl font-normal leading-tight">
         {site.housing.title1[0]}
         <br />
-        <em>{site.housing.title1[1]}</em>
+        <em className="text-primary">{site.housing.title1[1]}</em>
       </h2>
     </div>
 
@@ -541,7 +427,7 @@ ${linkDoImovel}`;
         <img
           src={images.plan}
           alt="Planta do apartamento"
-          className="w-full object-contain border border-border"
+          className="w-full object-contain scale-110"
         />
       </div>
 
@@ -568,12 +454,6 @@ ${linkDoImovel}`;
             </p>
           </div>
 
-          <img
-            src={images.qr}
-            alt="QR Code"
-            className="w-24 h-24 object-contain"
-          />
-
         </div>
 
       </div>
@@ -590,11 +470,11 @@ ${linkDoImovel}`;
 >
   <div className="max-w-7xl mx-auto px-8 md:px-16">
     <p className="font-mono text-primary text-xs tracking-[0.3em] uppercase mb-6">
-      05 — Habitação Própria
+      04 — Habitação Própria
     </p>
 
     <div className="flex flex-col md:flex-row md:items-start gap-40 mb-8">
-  <h2 className="font-display text-4xl md:text-5xl font-normal leading-tight">
+  <h2 className="font-display text-4xl md:text-5xl font-normal leading-tight md:whitespace-nowrap md:shrink-0">
     {site.housing.title2}
   </h2>
   <a
@@ -618,25 +498,35 @@ ${linkDoImovel}`;
   {/* O NEGÓCIO */}
   <div className="border border-border p-10 bg-secondary">
     <h3 className="text-3xl font-serif text-center uppercase mb-8">
-      O Negócio
+      {(site.housing.businessTitle ?? ["Moradia T1", "Uma casa para começar"])[0]}
+      {(site.housing.businessTitle ?? ["Moradia T1", "Uma casa para começar"])[1] && (
+        <span className="block mt-2 text-lg tracking-wide whitespace-nowrap">
+          {(site.housing.businessTitle ?? ["Moradia T1", "Uma casa para começar"])[1]}
+        </span>
+      )}
     </h3>
 
-    <ul className="list-disc pl-6 space-y-6 text-muted-foreground leading-8">
+    <div className="space-y-6 text-muted-foreground leading-8">
       {site.housing.business.map((t) => (
-        <li key={t}><Rich text={t} /></li>
+        <p key={t}><Rich text={t} /></p>
       ))}
-    </ul>
+    </div>
   </div>
 
   {/* A VALORIZAÇÃO */}
   <div className="border border-border p-10 bg-secondary">
     <h3 className="text-3xl font-serif text-center uppercase mb-8">
-      A Valorização
+      {(site.housing.valuationTitle ?? ["Moradia T3", ""])[0]}
+      {(site.housing.valuationTitle ?? ["Moradia T3", ""])[1] && (
+        <span className="block mt-2 text-lg tracking-wide whitespace-nowrap">
+          {(site.housing.valuationTitle ?? ["Moradia T3", ""])[1]}
+        </span>
+      )}
     </h3>
 
     <div className="space-y-8 text-muted-foreground leading-8">
       <div>
-        <p className="mb-4">
+        <p className="mb-4 whitespace-pre-line">
           {site.housing.valuation.marketIntro}
         </p>
 
@@ -664,14 +554,19 @@ ${linkDoImovel}`;
   {/* A QUALIDADE */}
   <div className="border border-border p-10 bg-secondary">
     <h3 className="text-3xl font-serif text-center uppercase mb-8">
-      A Qualidade
+      {(site.housing.qualityTitle ?? ["A Qualidade", ""])[0]}
+      {(site.housing.qualityTitle ?? ["A Qualidade", ""])[1] && (
+        <span className="block mt-2 text-lg tracking-wide whitespace-nowrap">
+          {(site.housing.qualityTitle ?? ["A Qualidade", ""])[1]}
+        </span>
+      )}
     </h3>
 
-    <ul className="list-disc pl-6 space-y-4 text-muted-foreground leading-8">
+    <div className="space-y-4 text-muted-foreground leading-8">
       {site.housing.quality.map((t) => (
-        <li key={t}>{t}</li>
+        <p key={t}>{t}</p>
       ))}
-    </ul>
+    </div>
   </div>
 </div>
 </section>
@@ -680,7 +575,7 @@ ${linkDoImovel}`;
       <section className="py-20 bg-secondary border-y border-border">
         <div className="max-w-7xl mx-auto px-8 md:px-16">
           <p className="font-mono text-primary text-xs tracking-[0.3em] uppercase mb-10">
-            06 — Diferenciais
+            05 — Diferenciais
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border">
             {AMENITIES.map(({ icon: Icon, label }) => (
@@ -703,35 +598,54 @@ ${linkDoImovel}`;
   <div className="max-w-7xl mx-auto px-8 md:px-16">
         <div className="flex items-end justify-between mb-12">
           <div>
-            <p className="font-mono text-primary text-xs tracking-[0.3em] uppercase mb-4">
-              07 — Galeria
+            <p className="font-mono text-primary text-xs tracking-[0.3em] uppercase">
+              06 — Galeria
             </p>
-            <h2 className="font-display text-4xl font-normal">
-              {site.gallery.title[0]}<br />{site.gallery.title[1]} <em>{site.gallery.title[2]}</em>
-            </h2>
           </div>
           <p className="text-muted-foreground text-sm hidden md:block">
             {GALLERY.length} fotografias
           </p>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-          {GALLERY.map((img, i) => (
+        {GALLERY.length > 0 && (
+          <div className="relative group/carousel">
             <div
-              key={i}
-              className={`bg-secondary overflow-hidden cursor-pointer group relative ${
-                i === 0 ? "md:col-span-2 md:row-span-2 aspect-[16/9]" : "aspect-[4/3]"
-              }`}
-              onClick={() => setLightbox(i)}
+              ref={carouselRef}
+              className="flex gap-2 overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              <img
-                src={img.src}
-                alt={img.alt}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/10 transition-colors duration-300" />
+              {GALLERY.map((img, i) => (
+                <div
+                  key={i}
+                  className="bg-secondary overflow-hidden cursor-pointer group relative shrink-0 snap-start aspect-[4/3] w-[70%] md:w-[calc((100%-1rem)/3)]"
+                  onClick={() => setLightbox(i)}
+                >
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/10 transition-colors duration-300" />
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+            <button
+              type="button"
+              aria-label="Anterior"
+              onClick={() => scrollCarousel(-1)}
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-background/90 border border-border flex items-center justify-center hover:bg-background transition-colors"
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <button
+              type="button"
+              aria-label="Seguinte"
+              onClick={() => scrollCarousel(1)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-background/90 border border-border flex items-center justify-center hover:bg-background transition-colors"
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+        )}
         </div>
       </section>
 
@@ -741,13 +655,13 @@ ${linkDoImovel}`;
   <div className="max-w-7xl mx-auto px-8 md:px-16">
 
     <p className="font-mono text-primary text-xs tracking-[0.3em] uppercase mb-6">
-      08 — Vídeo
+      07 — Vídeo
     </p>
 
     <h2 className="font-display text-4xl md:text-5xl font-normal mb-8">
       {site.video.title[0]}
       <br />
-      <em>{site.video.title[1]}</em>
+      <em className="text-primary">{site.video.title[1]}</em>
     </h2>
 
     <div
@@ -786,55 +700,61 @@ ${linkDoImovel}`;
 >
   <div className="max-w-7xl mx-auto px-8 md:px-16">
     <p className="font-mono text-primary text-xs tracking-[0.3em] uppercase mb-6">
-      09 — Virtual Tour
+      08 — Virtual Tour
     </p>
 
     <h2 className="font-display text-4xl md:text-5xl font-normal leading-tight mb-8">
       {site.virtualTour.title[0]}
       <br />
-      <em>{site.virtualTour.title[1]}</em>
+      <em className="text-primary">{site.virtualTour.title[1]}</em>
     </h2>
 
     {/* Mobile */}
-    <div className="block md:hidden">
-      <a
-        href={site.virtualTour.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group block overflow-hidden rounded-xl border border-border shadow-xl"
-      >
-        <div className="relative">
-          <img
-            src={images.virtualTourPoster}
-            alt="Visita Virtual"
-            className="w-full"
-          />
-
-          <div className="absolute inset-0 bg-black/35 flex items-center justify-center">
-            <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-xs tracking-widest uppercase px-5 py-2.5 border border-primary bg-primary text-primary-foreground transition-all duration-300">
-              Visita Virtual
-            </span>
+    <div className="block md:hidden space-y-6">
+      {site.virtualTour.tours.map((tour) => (
+        <a
+          key={tour.url}
+          href={tour.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group block overflow-hidden rounded-xl border border-border shadow-xl"
+        >
+          <div className="relative">
+            <img
+              src={tour.poster}
+              alt={`Visita Virtual – ${tour.label}`}
+              className="w-full"
+            />
+            <div className="absolute inset-0 bg-black/35 flex flex-col items-center justify-center gap-3">
+              <span className="font-display text-2xl text-white">{tour.label}</span>
+              <span className="text-xs tracking-widest uppercase px-5 py-2.5 border border-primary bg-primary text-primary-foreground transition-all duration-300">
+                Visita Virtual
+              </span>
+            </div>
           </div>
-          </div>
-        </div>
-      </a>
+        </a>
+      ))}
     </div>
 
-    {/* Desktop */}
-    <div className="hidden md:block relative w-full overflow-hidden rounded-xl border border-border shadow-xl">
-      <iframe
-        src={site.virtualTour.url}
-        title="Visita Virtual"
-        className="w-full"
-        style={{
-          aspectRatio: "16 / 9",
-          border: 0,
-          minHeight: "600px",
-        }}
-        allow="fullscreen"
-        allowFullScreen
-      />
+    {/* Desktop: lado a lado */}
+    <div className="hidden md:grid grid-cols-2 gap-6">
+      {site.virtualTour.tours.map((tour) => (
+        <div key={tour.url}>
+          <p className="font-mono text-xs tracking-[0.3em] uppercase text-muted-foreground mb-3">
+            {tour.label}
+          </p>
+          <div className="relative w-full overflow-hidden rounded-xl border border-border shadow-xl">
+            <iframe
+              src={tour.url}
+              title={`Visita Virtual – ${tour.label}`}
+              className="w-full"
+              style={{ aspectRatio: "4 / 3", border: 0, minHeight: "480px" }}
+              allow="fullscreen"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      ))}
     </div>
   </div>
 </section>
@@ -869,7 +789,7 @@ ${linkDoImovel}`;
           <div className="grid md:grid-cols-2 gap-20 items-center">
             <div>
               <p className="font-mono text-primary text-xs tracking-[0.3em] uppercase mb-6">
-                10 — Localização
+                09 — Localização
               </p>
               <h2 className="font-display text-4xl font-normal mb-8">
                 {site.location.title[0]}
@@ -930,7 +850,7 @@ ${linkDoImovel}`;
         <div className="grid md:grid-cols-2 gap-20 items-start">
           <div>
             <p className="font-mono text-primary text-xs tracking-[0.3em] uppercase mb-6">
-              11 — Contacto
+              10 — Contacto
             </p>
             <h2 className="font-display text-4xl md:text-5xl font-normal mb-8 leading-tight">
               {site.contact.title[0]}

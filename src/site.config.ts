@@ -14,9 +14,12 @@
  */
 import {
   Car,
+  Flower2,
   MapPin,
+  Mountain,
   MoveVertical,
   Shield,
+  ShoppingBag,
   Sun,
   TreePine,
   Waves,
@@ -28,6 +31,35 @@ import heroImage from "./assets/panoramica.jpg";
 import emblem from "./assets/rvpt.png";
 import galleryCover from "./assets/primeirapagina.jpg";
 import sala1 from "./assets/sala1.jpg";
+import g0 from "./assets/gallery/01-t1.jpg";
+import g1 from "./assets/gallery/02-t1.jpg";
+import g2 from "./assets/gallery/03-t1.jpg";
+import g3 from "./assets/gallery/04-t1.jpg";
+import g4 from "./assets/gallery/05-t1.jpg";
+import g5 from "./assets/gallery/06-t1.jpg";
+import g6 from "./assets/gallery/07-t1.jpg";
+import g7 from "./assets/gallery/08-t1.jpg";
+import g8 from "./assets/gallery/09-t1.jpg";
+import g9 from "./assets/gallery/10-t1.jpg";
+import g10 from "./assets/gallery/11-t1.jpg";
+import g11 from "./assets/gallery/12-t1.jpg";
+import g12 from "./assets/gallery/13-t1.jpg";
+import g13 from "./assets/gallery/14-t3.jpg";
+import g14 from "./assets/gallery/15-t3.jpg";
+import g15 from "./assets/gallery/16-t3.jpg";
+import g16 from "./assets/gallery/17-t3.jpg";
+import g17 from "./assets/gallery/18-t3.jpg";
+import g18 from "./assets/gallery/19-t3.jpg";
+import g19 from "./assets/gallery/20-t3.jpg";
+import g20 from "./assets/gallery/21-t3.jpg";
+import g21 from "./assets/gallery/22-t3.jpg";
+import g22 from "./assets/gallery/23-t3.jpg";
+import g23 from "./assets/gallery/24-t3.jpg";
+import g24 from "./assets/gallery/25-t3.jpg";
+import g25 from "./assets/gallery/26-t3.jpg";
+import g26 from "./assets/gallery/27-t3.jpg";
+import g27 from "./assets/gallery/28-t3.jpg";
+import g28 from "./assets/gallery/29-t3.jpg";
 import cozinha2 from "./assets/cozinha2.jpg";
 import is1 from "./assets/is1.jpg";
 import sala8 from "./assets/sala8.jpg";
@@ -37,14 +69,13 @@ import aboutPhoto from "./assets/profile2.png";
 import logoLeft from "./assets/logocb.png";
 import logoRight from "./assets/logoTeam.png";
 import salaPhoto from "./assets/sala.jpg";
-import plan from "./assets/planta.png";
 import qr from "./assets/qr.png";
 import view1 from "./assets/vistasala.jpeg";
-import buildingPhoto from "./assets/predio.jpg";
-import view2 from "./assets/panorama.jpeg";
-import mapImage from "./assets/frame.jpg";
 import footerLogo from "./assets/footer.png";
-import video from "./assets/video.mp4";
+import img_7reayt from "./assets/Planta_Projeto-removebg-preview.png";
+import img_l9ii4x from "./assets/WhatsApp-Image-2026-11-26-at-10.01.33.jpeg";
+import img_asvqgt from "./assets/WhatsApp-Image-2026-11-26-at-10.13.06.jpeg";
+import img_q193yy from "./assets/WhatsApp-Image-2026-11-26-at-11.50.05.jpeg";
 
 export const site = {
   /* ============ IMÓVEL ============ */
@@ -53,11 +84,11 @@ export const site = {
     heroTitle: "Duas moradias, uma oportunidade para criar o seu futuro!",
     heroSubtitle: "T1 + T3 | Marés, Abrigada | Alenquer",
     /** Morada mostrada junto aos preços (a 2ª parte aparece em itálico) */
-    addressStreet: "Av. das Escolas, 12,",
-    addressHighlight: "Portela",
+    addressStreet: "Rua José Malhado, 3",
+    addressHighlight: "Marés, Abrigada",
     /** Preço da opção Investimento / Habitação Própria */
     priceInvestment: "232.000 €",
-    priceHousing: "495.000 €",
+    priceHousing: "299.000 €",
     /** Links dos anúncios (abrem ao clicar na imagem de cada opção) */
     listingInvestmentUrl: "https://carlos-barata.century21.pt/comprar/C0222-07203",
     listingHousingUrl: "https://carlos-barata.century21.pt/comprar/C0222-07202",
@@ -71,25 +102,48 @@ export const site = {
     heroAlt: "Fachada do imóvel",
     emblem, // logo/emblema por cima do título
     gallery: [
-      { src: sala1, alt: "Sala de estar com sofá amplo e janelas do piso ao teto" },
-      { src: cozinha2, alt: "Cozinha" },
-      { src: is1, alt: "Mesa de jantar com design contemporâneo" },
-      { src: sala8, alt: "Sala de estar" },
-      { src: quarto1, alt: "Quarto com vista para o jardim" },
-      { src: galleryCover, alt: "Vista do imóvel" },
+      { src: g0, alt: "Fachada 1 (T1)" },
+      { src: g1, alt: "Atrio Principal (T1)" },
+      { src: g2, alt: "Cozinha 1 (T1)" },
+      { src: g3, alt: "Corredor 1 (T1)" },
+      { src: g4, alt: "Quarto 1A (T1)" },
+      { src: g5, alt: "Quarto 1B (T1)" },
+      { src: g6, alt: "Quarto 2A (T1)" },
+      { src: g7, alt: "Sala 1 (T1)" },
+      { src: g8, alt: "Sala 2 (T1)" },
+      { src: g9, alt: "Suite 1 (T1)" },
+      { src: g10, alt: "Suite 2 (T1)" },
+      { src: g11, alt: "Wc Suite 1 (T1)" },
+      { src: g12, alt: "Wc Suite 2 (T1)" },
+      { src: g13, alt: "Sala 1 (T3)" },
+      { src: g14, alt: "Sala 2 (T3)" },
+      { src: g15, alt: "Sala 3 (T3)" },
+      { src: g16, alt: "Sala 4 (T3)" },
+      { src: g17, alt: "Cozinha 1 (T3)" },
+      { src: g18, alt: "Cozinha 2 (T3)" },
+      { src: g19, alt: "Quarto 1 (T3)" },
+      { src: g20, alt: "Quarto 2 (T3)" },
+      { src: g21, alt: "Quarto 3 (T3)" },
+      { src: g22, alt: "Quarto 4 (T3)" },
+      { src: g23, alt: "Wc 1 (T3)" },
+      { src: g24, alt: "Wc 2 (T3)" },
+      { src: g25, alt: "Quintal 1 (T3)" },
+      { src: g26, alt: "Telheiro 1 (T3)" },
+      { src: g27, alt: "Garagem 1 (T3)" },
+      { src: g28, alt: "Garagem 2 (T3)" },
     ],
     aboutPhoto,
     aboutLogos: [logoLeft, logoRight],
     investmentPhoto: salaPhoto,
-    housingPhoto: buildingPhoto,
-    plan, // planta
+    housingPhoto: img_l9ii4x,
+    plan: img_7reayt, // planta
     qr,
     investmentView: view1, // imagem clicável (anúncio Investimento)
-    housingView: view2, // imagem clicável (anúncio Habitação)
+    housingView: img_asvqgt, // imagem clicável (anúncio Habitação)
     virtualTourPoster: sala1, // imagem do botão "Visita Virtual" no telemóvel
-    map: mapImage,
+    map: img_q193yy,
     footerLogo,
-    video,
+    video: "https://pub-f132656b6b4347e1afb12b8a4181dffa.r2.dev/Video%20-%20Mares-27.mp4", // vídeo da secção 08
   },
 
   /* ============ SOBRE MIM ============ */
@@ -114,10 +168,29 @@ export const site = {
     listingUrl: "https://carlos-barata.century21.pt/comprar/C0222-07447",
   },
 
+  /* ============ INVESTIMENTO – DOSSIÊ (secção 03) ============ */
+  dossier: {
+    text: "Marés, Abrigada · Alenquer. Um conjunto T1 + T3 com 587 m² de terreno, adquirível por **299 000 €**, com margem de valorização por remodelação e três formas distintas de a capturar.",
+    stats: [
+      { value: "299 000 €", label: "Preço do conjunto" },
+      { value: "T1 + T3", label: "86 m² + 113 m² de área bruta" },
+      { value: "587 m²", label: "Terreno (152 + 435 m²)" },
+      { value: "545 000 €", label: "Valor de venda após obras" },
+    ],
+    linkLabel: "Dossiê de Investimento",
+    linkUrl: "https://drive.google.com/file/d/1XidxLilJxEE5lspEFtxZpcxuRFjaL6la/view?usp=drive_link",
+    hypothesesTitle: "Resumo das hipóteses",
+    hypotheses: [
+      { tag: "Hipótese A", title: "Remodelar e vender em conjunto", value: "+11,1%", note: "retorno sobre o capital investido · ~12 meses", highlight: false },
+      { tag: "Hipótese B · Maior retorno", title: "Separar, remodelar e vender em separado", value: "+15,0%", note: "retorno sobre o capital investido · ~12–15 meses", highlight: true },
+      { tag: "Hipótese C", title: "Separar e arrendar as duas casas", value: "4,3%", note: "yield bruta anual + 100 mil € de valor criado", highlight: false },
+    ],
+  },
+
   /* ============ INVESTIMENTO ============ */
   investment: {
     title1: ["Nua Propriedade + Usufruto Vitalício", "Um investimento à sua medida"],
-    title2: ["Uma oportunidade de", "investimento sólido"],
+    title2: ["Duas moradias", "Três estratégias."],
     /** Texto do cartão "O Negócio" – um parágrafo por linha */
     business: [
       "Nas Marés, Abrigada, a compra não é de uma casa, é de duas. A T1 e a T3 estão na mesma propriedade, mas têm estados diferentes e permitem caminhos diferentes. Com a mesma aquisição, o comprador fica com mais metros, mais flexibilidade e mais liberdade para decidir como e quando avança.",
@@ -136,70 +209,69 @@ export const site = {
 
   /* ============ HABITAÇÃO PRÓPRIA ============ */
   housing: {
-    title1: ["Sofisticação e centralidade", "Apartamento T3 de Prestígio com vista rio"],
-    title2: "A sua casa",
+    title1: ["Duas moradias", "Uma oportunidade para criar o seu futuro!"],
+    title2: "A sua propriedade",
+    /** Títulos dos 3 cartões (2.ª linha opcional) */
+    businessTitle: ["Moradia T1", "Uma casa para começar"],
+    valuationTitle: ["Moradia T3", "Um projeto para transformar"],
+    qualityTitle: ["A oportunidade", "de fazer diferente"],
     business: [
-      "Aquisição do imóvel com transmissão e posse após a escritura.",
-      "CPCV de imediato com **10%** de sinal.",
-      "Escritura a 90 dias com possibilidade de estender a mais 30 dias na forma de comodato.",
+      "A moradia T1 apresenta condições mínimas de habitabilidade, permitindo a sua utilização imediata, sem prejuízo da possibilidade de realizar melhorias e modernizações futuras.",
+      "É uma solução interessante para quem procura uma primeira habitação e pretende avançar gradualmente com a valorização do imóvel, adaptando os espaços ao seu gosto e às suas necessidades.",
     ],
     valuation: {
       marketIntro:
-        "Para imóveis de Tipologia T3/T4 remodelados na zona da Av. das Escolas, na Portela:",
+        "A moradia T3 necessita de obras de remodelação para poder ser habitada, representando uma oportunidade para repensar os espaços interiores, modernizar os acabamentos e criar uma casa ajustada ao estilo de vida dos futuros proprietários.\n\nCom três quartos, oferece potencial para desenvolver uma solução habitacional para uma família, com espaço para diferentes necessidades ao longo do tempo.",
       market: [
-        "Valor de mercado conservador: **500.000 €**",
-        "Valor de mercado provável: **525.000 € a 575.000 €**",
-        "Valor premium (bem remodelado): **600.000 € ou mais**",
+
       ],
-      scenarioIntro: "Cenário Valor estimado (15 anos)",
+      scenarioIntro: "",
       scenario: [
-        "Conservador (3,3%/ano): **800.000 €**",
-        "Provável (5,2%/ano): **950.000 € – 1.100.000 €**",
-        "Muito favorável (6,7%/ano): **1.200.000 € – 1.400.000 €**",
+
       ],
     },
     quality: [
-      "Qualidade e valorização contínua.",
-      "Sistema de climatização Mitsubishi Electric com 2 unidades (em garantia).",
-      "Caixilharia com vidro duplo para conforto térmico e acústico superior.",
-      "Canalização e componente elétrica totalmente atualizadas.",
-      "Pintura e impermeabilização recentemente intervencionadas.",
+      "Nem todas as casas têm de estar prontas. Algumas oferecem a oportunidade de começar com o que é essencial e construir, passo a passo, aquilo que realmente procuramos. Aqui encontra duas moradias com características distintas: uma T1 com condições mínimas para habitar de imediato e uma T3 que aguarda uma remodelação para ganhar uma nova vida. Duas moradias. Diferentes possibilidades.",
+      "Um projeto que pode começar consigo."
     ],
   },
 
   /* ============ DIFERENCIAIS (ícones: lucide-react) ============ */
   amenities: [
-    { icon: Waves, label: "Vista Rio" },
+    { icon: TreePine, label: "Vista Campo" },
     { icon: Sun, label: "Duas frentes" },
     { icon: Shield, label: "Segurança" },
-    { icon: Wind, label: "Ar condicionado" },
-    { icon: MoveVertical, label: "Elevadores" },
-    { icon: TreePine, label: "Próximo ao Parque das Nações" },
-    { icon: Car, label: "Box com mezzanine" },
-    { icon: MapPin, label: "Localização Premium" },
+    { icon: Flower2, label: "Tranquilidade" },
+    { icon: ShoppingBag, label: "Serviços na proximidade" },
+    { icon: Mountain, label: "Próximo da montanha" },
+    { icon: Car, label: "Garagem" },
+    { icon: MapPin, label: "Alenquer a 12 minutos" },
   ],
 
   /* ============ GALERIA / VÍDEO / VIRTUAL TOUR ============ */
-  gallery: { title: ["Cada ambiente,", "uma", "experiência"] }, // [antes, antes do itálico, itálico]
+  gallery: { title: ["Duas moradias,", "uma só", "oportunidade"] }, // [antes, antes do itálico, itálico]
   video: { title: ["Conheça o imóvel", "em movimento"] },
   virtualTour: {
     title: ["Explore cada espaço", "como se lá estivesse"],
-    url: "https://virtualhome360.pt/app/viewer/t3-portela",
+    tours: [
+      { label: "Moradia T1", poster: g7, url: "https://virtualhome360.pt/app/viewer/Mares-2027-moradia-t1" },
+      { label: "Moradia T3", poster: g13, url: "https://virtualhome360.pt/app/viewer/mares-2027-moradia-t3" },
+    ],
   },
 
   /* ============ LOCALIZAÇÃO ============ */
   location: {
-    title: ["Portela de Sacavém,", "junto ao Parque das Nações"],
-    addressLines: ["Avenida das escolas, 12", "Portela de Sacavém, Loures - Portugal"],
+    title: ["Marés,", "Abrigada, Alenquer"],
+    addressLines: ["Rua José Malhado, 3", "Marés, Abrigada, Alenquer - Portugal"],
     places: [
-      { label: "Centro Comercial da Portela", dist: "3 min" },
-      { label: "Parque Desportivo", dist: "3 min" },
-      { label: "Escolas", dist: "1 min" },
-      { label: "Auditório da Portela", dist: "1 min" },
+      { label: "Abrigada", dist: "3 min" },
+      { label: "Serra de Montejunto", dist: "20 min" },
+      { label: "Escolas", dist: "2 min" },
+      { label: "Alenquer", dist: "15 min" },
     ],
-    mapLabel: "Portela",
+    mapLabel: "Marés",
     mapUrl:
-      "https://www.google.pt/maps/place/Av.+das+Escolas+12,+Portela/@38.7879317,-9.1197607,901a,35y,90h,39.19t/data=!3m1!1e3!4m15!1m8!3m7!1s0xd19321a9b24d53d:0xcadff7f30df23b9b!2sAv.+das+Escolas+12,+Portela!3b1!8m2!3d38.786229!4d-9.111899!16s%2Fg%2F11c5k_mdfb!3m5!1s0xd19321a9b24d53d:0xcadff7f30df23b9b!8m2!3d38.786229!4d-9.111899!16s%2Fg%2F11c5k_mdfb?entry=ttu&g_ep=EgoyMDI2MDcwNy4wIKXMDSoASAFQAw%3D%3D",
+      "https://www.google.com/maps/place/Rua+Jos%C3%A9+Malhado+3,+2580-067+Abrigada/@39.1373621,-9.0009542,17z/data=!3m1!4b1!4m6!3m5!1s0xd18dab33d557523:0x3e9eddc969fb8a42!8m2!3d39.1373621!4d-8.9983793!16s%2Fg%2F11x6qsr557?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
   },
 
   /* ============ CONTACTO / CONSULTOR ============ */
