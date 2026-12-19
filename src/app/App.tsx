@@ -372,7 +372,7 @@ ${linkDoImovel}`;
             <div className="bg-secondary aspect-[4/5] overflow-hidden">
               <img
                 src={images.aboutPhoto}
-                alt="Homem de negócios sorridente em um escritório moderno, representing o consultor imobiliário"
+                alt="Consultor imobiliário sorridente num escritório moderno"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
             </div>
@@ -430,16 +430,6 @@ ${linkDoImovel}`;
           alt="Planta do apartamento"
           className="w-full object-contain scale-110"
         />
-        <div className="mt-10 flex justify-center">
-          <a
-            href={site.housing.project3dUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 whitespace-nowrap text-xs tracking-widest uppercase px-7 py-3.5 border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-          >
-            {site.housing.project3dLabel}
-          </a>
-        </div>
       </div>
 
       {/* DIREITA - Fotografia */}
@@ -975,7 +965,7 @@ ${linkDoImovel}`;
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
   {[
-    { id: "nome", label: "Nome completo", type: "text", placeholder: "Seu nome" },
+    { id: "nome", label: "Nome completo", type: "text", placeholder: "O seu nome" },
     { id: "email", label: "E-mail", type: "email", placeholder: "seu@email.com" },
     { id: "telefone", label: "Telefone", type: "tel", placeholder: "(+351) 123 456 789" },
   ].map(({ id, label, type, placeholder }) => (

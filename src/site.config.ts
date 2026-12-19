@@ -91,9 +91,9 @@ export const site = {
     priceHousing: "299.000 €",
     /** Links dos anúncios (abrem ao clicar na imagem de cada opção) */
     listingInvestmentUrl: "https://carlos-barata.century21.pt/comprar/C0222-07203",
-    listingHousingUrl: "https://carlos-barata.century21.pt/comprar/C0222-07202",
+    listingHousingUrl: "https://century21.pt/comprar/C0222-07507",
     /** Números do topo da página */
-    specs: { rooms: "4", bathrooms: "3", area: "587 m²", parking: "1" },
+    specs: { rooms: "4", bathrooms: "3", area: "587 m²", parking: "3" },
   },
 
   /* ============ IMAGENS ============ */
@@ -103,7 +103,7 @@ export const site = {
     emblem, // logo/emblema por cima do título
     gallery: [
       { src: g0, alt: "Fachada 1 (T1)" },
-      { src: g1, alt: "Atrio Principal (T1)" },
+      { src: g1, alt: "Átrio Principal (T1)" },
       { src: g2, alt: "Cozinha 1 (T1)" },
       { src: g3, alt: "Corredor 1 (T1)" },
       { src: g4, alt: "Quarto 1A (T1)" },
@@ -276,7 +276,7 @@ export const site = {
 
   /* ============ CONTACTO / CONSULTOR ============ */
   contact: {
-    title: ["Agende sua", "visita exclusiva"],
+    title: ["Agende a sua", "visita exclusiva"],
     text: "Estarei disponível para apresentar pessoalmente cada detalhe desta residência excepcional. Visitas com hora marcada, sete dias por semana.",
   },
   consultant: {
